@@ -1,0 +1,45 @@
+/* NAVBAR */
+.topbar {
+  background-color: #fff;
+  border-bottom: 1px solid var(--text-color-stroke-weak);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-l);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: var(--text-color-weak);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-color-fill);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color-stroke-weak);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}

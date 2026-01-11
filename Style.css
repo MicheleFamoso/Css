@@ -1,0 +1,514 @@
+:root {
+  /* =====================
+     COLORI PRINCIPALI
+     ===================== */
+  --primary-color: #5163d2;
+  --primary-color-stroke-strong: #7380da;
+  --primary-color-stroke-weak: #dbdff4;
+  --primary-color-fill: #f6f7fd;
+
+  --red-color: #c73939;
+  --red-color-stroke-strong: #d26161;
+  --red-color-stroke-weak: #f7e3e3;
+  --red-color-fill: #fff6f6;
+
+  --amber-color: #8f6b1a;
+  --amber-color-stroke-strong: #a58948;
+  --amber-color-stroke-weak: #e8e1d1;
+  --amber-color-fill: #fffcf5;
+
+  --green-color: #067a57;
+  --green-color-stroke-strong: #389478;
+  --green-color-stroke-weak: #cde4dd;
+  --green-color-fill: #f3fcfa;
+
+  --text-color-strong: #191e39;
+  --text-color-weak: #575b75;
+  --text-color-stroke-strong: #878ca9;
+  --text-color-stroke-weak: #dcdee9;
+  --text-color-fill: #ebecf4;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+  /* =====================
+     SPACING
+     ===================== */
+  --space-xxs: 0.25rem; /* 4px */
+  --space-xs: 0.5rem; /* 8px */
+  --space-s: 1rem; /* 16px */
+  --space-m: 1.5rem; /* 24px */
+  --space-l: 2rem; /* 32px */
+  --space-xl: 3rem; /* 48px */
+  --space-2xl: 4rem; /* 64px */
+  --space-3xl: 5rem; /* 80px */
+
+  --radius-s: 0.5rem; /* 8px - Per piccoli elementi come input e bottoni */
+  --radius-m: 0.75rem; /* 12px - Per le card e i dropdown */
+  --radius-l: 1.25rem; /* 20px - Per sezioni grandi o layout principali */
+  --radius-full: 9999px; /* Per bottoni a "pillola" se ti piacciono */
+}
+/* Scrollbar Coerente */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--text-color-fill);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-color-stroke-strong);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--text-color-fill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color-stroke-strong);
+}
+
+/* =====================
+   TIPOGRAFIA
+   ===================== */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem; /* 16px */
+  line-height: 1.5;
+  color: var(--text-color-strong);
+  background-color: var(--text-color-fill);
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-bottom: var(--space-l); /* Più spazio sotto il titolo principale */
+}
+
+h2 {
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: var(--space-xl); /* Spazio per separare le sezioni principali */
+  margin-bottom: var(--space-m);
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.33;
+  font-weight: 600;
+  margin-top: var(--space-l); /* Spazio moderato sopra */
+  margin-bottom: var(--space-s); /* Più vicino al contenuto che descrive */
+}
+
+h4 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: var(--space-m);
+  margin-bottom: var(--space-xs); /* Molto vicino al testo sottostante */
+  color: var(--text-color-weak); /* Spesso gli h4 sono etichette di sezione */
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  margin-bottom: var(--space-m);
+}
+
+small {
+  font-size: 0.875rem;
+  line-height: 1.43;
+  font-weight: 400;
+  color: var(
+    --text-color-weak
+  ); /* Distingue visivamente le note dal corpo testo */
+  display: block; /* Spesso gli small sono usati come descrizioni sotto i campi */
+  margin-bottom: var(--space-s);
+}
+
+/* Link */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* =====================
+   BOTTONI (SISTEMA)
+   ===================== */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs); /* Utile se aggiungerai icone */
+  padding: var(--space-xs) var(--space-l);
+  border-radius: var(--radius-m);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap; /* Evita che il testo vada a capo */
+}
+
+/* Variante Primaria (Azione principale) */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--primary-color-stroke-strong);
+}
+.btn-primary:active {
+  transform: translateY(1px); /* Feedback fisico al click */
+}
+
+/* Variante Secondaria (Azioni di supporto come "Annulla" o "Filtra") */
+.btn-secondary {
+  background-color: #fff;
+  border-color: var(--text-color-stroke-strong);
+  color: var(--text-color-strong);
+}
+.btn-secondary:hover {
+  background-color: var(--text-color-fill);
+  border-color: var(--text-color-strong);
+}
+
+/* Variante Danger (Elimina, Reset) */
+.btn-danger {
+  background-color: var(--red-color-fill);
+  border-color: var(--red-color-stroke-weak);
+  color: var(--red-color);
+}
+.btn-danger:hover {
+  background-color: var(--red-color);
+  color: #fff;
+}
+
+/* Stato Disabilitato */
+button:disabled,
+.btn:disabled {
+  background-color: var(--text-color-stroke-weak);
+  border-color: var(--text-color-stroke-weak);
+  color: var(--text-color-stroke-strong);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =====================
+   CARD / CONTENITORI
+   ===================== */
+.card {
+  background-color: #fff;
+  border: 1px solid var(--text-color-stroke-weak);
+  border-radius: var(--radius-m); /* 12px */
+  padding: var(--space-m);
+  box-shadow: var(--shadow-md);
+}
+
+/* =====================
+   ALERT / MESSAGGI
+   ===================== */
+.alert {
+  padding: var(--space-xs) var(--space-m);
+  border-radius: var(--radius-s);
+  margin-bottom: var(--space-m);
+  font-weight: 500;
+  width: fit-content;
+}
+
+.alert-success {
+  background-color: var(--green-color-fill);
+  color: var(--green-color);
+  border: 1.5px solid var(--green-color-stroke-strong);
+}
+.alert-error {
+  background-color: var(--red-color-fill);
+  color: var(--red-color);
+  border: 1.5px solid var(--red-color-stroke-strong);
+}
+.alert-warning {
+  background-color: var(--amber-color-fill);
+  color: var(--amber-color);
+  border: 1.5px solid var(--amber-color-stroke-strong);
+}
+
+/* =====================
+   FORM / INPUT
+   ===================== */
+/* =====================
+   FORM / INPUT
+   ===================== */
+input,
+select,
+textarea {
+  width: 100%; /* Occupa tutto lo spazio del contenitore di default */
+  max-width: 100%;
+  padding: var(--space-xs) var(--space-s);
+
+  /* Usiamo una variabile per il bordo così da cambiarla facilmente */
+  border: 1px solid var(--text-color-stroke-strong);
+  border-radius: var(--radius-s);
+  background-color: #ffffff;
+
+  font-family: inherit;
+  font-size: 0.9375rem; /* Leggermente più piccolo del body per risparmiare spazio */
+  color: var(--text-color-strong);
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  appearance: none; /* Rimuove stili nativi browser per un look più pulito */
+}
+
+/* Placeholder */
+input::placeholder {
+  color: var(--text-color-stroke-strong);
+  opacity: 0.8;
+}
+
+/* Focus: Maggiore visibilità */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  /* Un'ombra azzurra leggera che "abbraccia" il campo */
+  box-shadow: 0 0 0 2px var(--primary-color-stroke-weak);
+}
+
+/* Stato Errore */
+input.error {
+  border-color: var(--red-color);
+  background-color: var(--red-color-fill);
+}
+input.error:focus {
+  box-shadow: 0 0 0 3px var(--red-color-stroke-weak);
+}
+
+/* Stato Disabilitato / Sola Lettura */
+input:disabled,
+input:readonly {
+  background-color: var(--text-color-fill);
+  border-color: var(--text-color-stroke-weak);
+  color: var(--text-color-weak);
+  cursor: not-allowed;
+}
+
+/* Ottimizzazione Textarea */
+textarea {
+  min-height: 100px;
+  resize: vertical; /* Impedisce all'utente di rompere il layout orizzontalmente */
+}
+
+.form-group {
+  margin-bottom: var(--space-m);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: var(--space-xxs);
+  color: var(--text-color-weak);
+}
+
+/* =====================
+   TABELLE
+   ===================== */
+/* =====================
+   TABELLE (MODERNE)
+   ===================== */
+.table-container {
+  background-color: #fff;
+  border: 1px solid var(--text-color-stroke-weak);
+  border-radius: var(--radius-m);
+  overflow: hidden; /* Importante per non far uscire gli angoli delle righe */
+  box-shadow: var(--shadow-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  background-color: var(--primary-color-fill);
+  color: var(--text-color-strong);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: var(--space-s);
+  border-bottom: 1px solid var(--primary-color-stroke-weak);
+}
+
+td {
+  padding: var(--space-s);
+  border-bottom: 1px solid var(--text-color-stroke-weak);
+  font-size: 0.9375rem;
+  color: var(--text-color-weak);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background-color: var(--primary-color-fill);
+  color: var(--text-color-strong);
+}
+
+/* =====================
+   SIDEBAR
+   ===================== */
+.sidebar {
+  grid-row: 1 / 3; /* Occupa tutta l'altezza */
+  background-color: var(
+    --text-color-strong
+  ); /* Scura per contrasto professionale */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-m);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: var(--space-xl);
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background-color: var(--primary-color);
+  border-radius: var(--radius-s);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  flex: 1;
+}
+
+.nav-item {
+  color: var(--text-color-stroke-strong);
+  text-decoration: none;
+  padding: var(--space-xs);
+  border-radius: var(--radius-m);
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-item.active {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-radius: var(--radius-m);
+}
+
+.nav-spacer {
+  margin-top: auto; /* Spinge le voci successive in fondo */
+}
+
+/* =====================
+   TOPBAR
+   ===================== */
+.topbar {
+  background-color: #fff;
+  border-bottom: 1px solid var(--text-color-stroke-weak);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-l);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: var(--text-color-weak);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-color-fill);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color-stroke-weak);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* =====================
+   MAIN CONTENT AREA
+   ===================== */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content {
+  padding: var(--space-l);
+  overflow-y: auto; /* Solo il contenuto centrale scorre */
+  background-color: var(--text-color-fill);
+}
+.topbar {
+  z-index: 10; /* Resta sopra il contenuto */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* 2. Assicurati che il contenitore principale occupi tutto */
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: 70px 1fr;
+  height: 100vh; /* 100% dell'altezza visibile */
+  width: 100vw; /* 100% della larghezza visibile */
+}
+
+/* 3. Gestione dello scroll interno */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden; /* Blocca lo scroll qui */
+}
+
+.content {
+  padding: var(--space-l);
+  overflow-y: auto; /* Lo scroll apparirà SOLO qui quando i dati sono tanti */
+  background-color: var(--text-color-fill);
+  flex: 1; /* Prende tutto lo spazio rimanente */
+}
